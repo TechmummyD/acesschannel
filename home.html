@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CRBC Global | African Diaspora Channels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .top-nav {
+      background: #29649c;
+      padding: 12px 5%;
+      width: 100%;
+      border-bottom: 1px solid #b8d9ff;
+    }
+    .top-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: #fff;
+    }
+    .top-left {
+      display: flex;
+      gap: 30px;
+    }
+    .top-left a {
+      text-decoration: none;
+      color: #e8ebed;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .divider2{
+     width: 1px;
+    height: 30px;
+    background-color: #FFFFFF;
+    margin-right: 20px; 
+
+    }
+    .top-left a:hover { color: #f4f2f2; }
+    .social-icons {
+      display: flex;
+      gap: 20px;
+    }
+    .social-icons a {
+      color: #072a3b;
+      font-size: 9px;
+      transition: 0.2s;
+      background-color: #f4f4f4;
+      padding: 12px;
+      border-radius: 50%;
+    }
+
+    .social-icons a:hover { color: #d62828; }
+
+    /* ===== PRIME NAVIGATION ===== */
+    .prime-nav {
+      background: #000;
+      padding: 16px 5%;
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #1e3a5f;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .prime-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      height: 60px;
+    }
+    .logo {
+width: 200px;
+height: 150px;
+margin-top: 10px;
+
+
+
+    }
+    
+    .logo img{
+      width:250px;
+      height: 80px;
+     margin-bottom: 50px; 
+     top:40px;
+     margin-top: 25px;
+      
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+   .divider{
+     width: 3px;
+    height: 50px;
+    background-color: #FFFFFF;
+    margin-left: 30px;
+
+    } 
+    .nav{
+      display: flex;
+      flex-wrap: wrap;
+      text-decoration: none;
+      text-align: justify;
+      color: #b8d9ff;
+      font-family:poppins ;
+      margin-right: 150px;
+      justify-content: space-between;
+      
+      transition: 0.5s;
+      
+    }
+    .nav li{
+      list-style: none;
+      justify-content: space-between;
+      gap: 5;
+      margin: 10px;
+      transition: 0.5s;
+      cursor: pointer;
+      
+
+    }
+
+    .nav li:hover{
+      background-color: #b8d9ff;
+      border-radius: 10px;
+      color: #000;
+      padding:10px;
+
+    }
+    .subscribe-nav-btn {
+      background: #e53535;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      color: white;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .subscribe-nav-btn:hover {
+      background: #454de9;
+      transform: scale(1.02);
+      box-shadow:0 0 15px #000;
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 280px;
+      height: 100%;
+      background: #0a192f;
+      z-index: 2000;
+      padding: 30px 25px;
+      transition: 0.3s ease;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+    }
+    .mobile-menu.active { left: 0; }
+    .mobile-menu a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 15px 0;
+      border-bottom: 1px solid #2d3e5f;
+    }
+    .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1999;
+      display: none;
+    }
+    .mobile-overlay.active { display: block; }
+
+    /* ===== HERO SLIDER ===== */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: #0a192f;
+      width: 100%;
+    }
+    .hero-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .hero-slide {
+      flex: 0 0 100%;
+      min-height: 85vh;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 25% 50%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.85) 25%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.55) 75%, rgba(0, 0, 0, 0.45) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 550px;
+      margin-left: 5%;
+      color: white;
+      text-align: left;
+    }
+    
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      opacity: 0;
+      transform: translateY(50px);
+      animation: slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      animation-delay: 0.1s;
+    }
+    
+    .hero-content h1 span {
+      background: linear-gradient(135deg, #ffb347, #ff6b35);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    
+    .hero-content p {
+      font-size: 1.1rem;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.7);
+      margin-bottom: 25px;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      animation-delay: 0.35s;
+    }
+    
+    /* HERO BUTTONS */
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      animation-delay: 0.5s;
+      flex-wrap: wrap;
+    }
+    
+    .hero-watch-btn {
+      background:#e53535 ;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    }
+    
+    .hero-watch-btn:hover {
+      background: #4538f0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px #4538f0;
+    }
+    
+    .hero-subscribe-btn {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .hero-subscribe-btn:hover {
+      background: white;
+      color: #0a192f;
+      transform: translateY(-2px);
+    }
+    
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Last slide photo animation */
+    .last-slide .hero-photo-only {
+      position: relative;
+      z-index: 2;
+      margin-left: 5%;
+      opacity: 0;
+      transform: translateY(60px);
+      animation: slideUpPhoto 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      animation-delay: 0.15s;
+    }
+    
+    @keyframes slideUpPhoto {
+      0% {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .last-slide .hero-photo-only img {
+      width: 500px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 10px 20px 40px rgba(0,0,0,0.6);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    /* No buttons on last slide */
+    .last-slide .hero-buttons {
+      display: none;
+    }
+    
+    @media (max-width: 1000px) {
+      .last-slide .hero-photo-only img { width: 350px; height: 350px; }
+    }
+    @media (max-width: 800px) {
+      .last-slide .hero-photo-only { justify-content: center; margin-left: 0; }
+      .last-slide .hero-photo-only img { width: 300px; height: 300px; }
+      .hero-content { margin-left: 5%; margin-right: 5%; }
+      .hero-buttons { gap: 12px; }
+      .hero-watch-btn, .hero-subscribe-btn { padding: 10px 20px; font-size: 14px; }
+    }
+    @media (max-width: 600px) {
+      .last-slide .hero-photo-only img { width: 250px; height: 250px; }
+      .hero-buttons { flex-direction: column; align-items: flex-start;}
+      .nav{
+display: none;
+      } 
+    
+     
+ }
+  
+    
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.7);
+      border: none;
+      color: white;
+      font-size: 24px;
+      padding: 12px 18px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .hero-arrow:hover { background: #ff6b35; }
+    .hero-arrow-left { left: 20px; }
+    .hero-arrow-right { right: 20px; }
+    
+    .hero-dots {
+      position: absolute;
+      bottom: 25px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+    }
+    .hero-dot {
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .hero-dot.active {
+      background: #3b82f6;
+      width: 35px;
+      border-radius: 20px;
+    }
+
+    /* ===== DETAILED PROGRAMME CARDS ===== */
+    .section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 50px 5%;
+    }
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      border-left: 6px solid #ff6b35;
+      padding-left: 18px;
+    }
+    .category-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 40px 0 20px 0;
+      border-left: 5px solid #ff6b35;
+      padding-left: 15px;
+    }
+    .slider-wrapper {
+      position: relative;
+      margin: 20px 0 40px;
+    }
+    .cards-slider {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 20px 5px;
+      perspective: 1000px;
+    }
+    .cards-slider::-webkit-scrollbar { display: none; }
+    
+    .program-card {
+      flex: 0 0 300px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .cards-slider:has(.program-card:hover) .program-card:not(:hover) {
+      transform: scale(0.85);
+      filter: blur(4px);
+      opacity: 0.5;
+    }
+    
+    .program-card:hover {
+      transform: scale(1.15);
+      z-index: 100;
+      position: relative;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+    }
+    
+    .card-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      position: relative;
+    }
+    
+    .img-copyright {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(0,0,0,0.6);
+      color: rgba(255,255,255,0.7);
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      z-index: 2;
+      font-family: monospace;
+    }
+    
+    .card-info {
+      padding: 15px;
+      background: white;
+    }
+    
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0a192f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .channel-badge {
+      font-size: 11px;
+      background: #eef2ff;
+      padding: 3px 8px;
+      border-radius: 20px;
+      color: #ff6b35;
+      font-weight: 500;
+    }
+    
+    .card-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #eef2ff;
+    }
+    
+    .program-card:hover .card-details {
+      display: block;
+      animation: detailsFadeIn 0.3s ease;
+    }
+    
+    @keyframes detailsFadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+    
+    .detail-row i {
+      width: 16px;
+      color: #ff6b35;
+    }
+    
+    .like-count {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .subscribe-channel {
+      background: #0a192f;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 25px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-top: 8px;
+      width: 100%;
+      transition: 0.2s;
+    }
+    
+    .subscribe-channel:hover {
+      background: #ff6b35;
+    }
+    
+    .watch-btn {
+      background: #ff6b35;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+    
+    .watch-btn:hover {
+      background: #e85d2c;
+      transform: scale(1.02);
+    }
+    
+    .learn-more {
+      color: #3b82f6;
+      font-size: 11px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    
+    .learn-more:hover {
+      text-decoration: underline;
+    }
+    
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #0a192f;
+      border: none;
+      color: white;
+      font-size: 18px;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+      transition: 0.2s;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slider-btn:hover { background: #ff6b35; }
+    .slider-btn-left { left: -15px; }
+    .slider-btn-right { right: -15px; }
+
+    /* ===== EVENTS SECTION ===== */
+    .events-slider {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 10px 5px;
+    }
+    .events-slider::-webkit-scrollbar { display: none; }
+    .event-card {
+      flex: 0 0 300px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .event-card:hover { transform: translateY(-5px); }
+    .event-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+  
+  .hero-video-frame {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    background: #000;
+  }
+  
+  .hero-video-frame video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    /* Crop from top and bottom */
+    object-fit: cover;
+    /* Remove object-fit: cover if you want full video */
+  }
+  
+  /* Custom cropping - zoom in on specific area */
+  .cropped-video {
+    position: absolute;
+    top: -20%; /* Moves video up, cropping bottom/ */
+    left: 0;
+    width: 100%;
+    height: 140%; /* Zooms in */
+    object-fit: cover;
+  }
+
+
+
+  
+    .event-body {
+      padding: 15px;
+    }
+    .event-body h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .event-location, .event-date {
+      font-size: 13px;
+      color: #666;
+      margin: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0a192f;
+      color: #f1f5f9;
+      padding: 40px 5% 20px;
+      margin-top: 50px;
+    }
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+    .footer-col h4 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      border-left: 3px solid #ff6b35;
+      padding-left: 10px;
+    }
+    .footer-col a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .footer-col a:hover { color: #ffb347; }
+    .back-top {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #2d3e5f;
+    }
+    .back-top button {
+      background: #ff6b35;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .mobile-toggle { display: block; }
+      .nav-actions .subscribe-nav-btn { display: none; }
+      .top-container { flex-direction: column; align-items: flex-start; }
+      .logo { font-size: 22px; }
+      .cards-slider:has(.program-card:hover) .program-card:not(:hover) {
+        transform: scale(0.92);
+        filter: blur(2px);
+      }
+      .program-card:hover { transform: scale(1.08); }
+      .slider-btn-left { left: -5px; }
+      .slider-btn-right { right: -5px; }
+    }
+    @media (min-width: 901px) {
+      .nav-actions .subscribe-nav-btn { display: block; }
+      .mobile-toggle { display: none;}
+     
+
+      
+    }
+    
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP NAVIGATION ===== -->
+<div class="top-nav">
+  <div class="top-container">
+    <div class="top-left">
+      <a href="#">Shop here </a>
+      <div class="divider2"></div>
+      <a href="#">Tour our studio </a>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRIME NAVIGATION ===== -->
+<div class="prime-nav">
+  <div class="prime-container">
+    <div class="logo" id="mainLogo">
+      <img src="images\23-removebg-preview.png">
+    </div>
+    <div class="divider">
+         </div>
+    <div class="nav-actions">
+      <ul class="nav">
+        <li><a href=""></a>Home</li>
+        <li><a href=""></a>Live TV</li>
+        <li><a href=""></a>News</li>
+        <li><a href=""></a>Audi</li>
+        <li><a href=""></a>Shows</li>
+        <li><a href=""></a>Podcast</li>
+        <li><a href=""></a>Events</li>
+        
+      </ul>
+      <button class="subscribe-nav-btn" id="subscribeNavBtn">📺 Subscribe Now</button>
+      <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">Home</a>
+  <a href="#programs">Live Tv</a>
+  <a href="#events"> News</a>
+  <a href="#"> Audio</a>
+  <a href="#"> Shows</a>
+  <a href="#"> Podcast</a>
+  <a href="#"> Events</a>
+  <a href="#" id="closeMenuBtn">✖ Close</a>
+</div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- ===== HERO SLIDER WITH BUTTONS ===== -->
+<section class="hero-section">
+  <div class="hero-track" id="heroTrack">
+    <div class="hero-slide" style="background-image: url('https://picsum.photos/id/20/1920/1080');">
+      <div class="hero-content">
+        <h1>Leased<br> <span>Access</span></h1>
+        <p>Stream live TV, Sports, Djs.</p>
+        <div class="hero-buttons">
+          <button class="hero-watch-btn" id="heroWatchBtn"><i class="fas fa-play"></i> Watch Now</button>
+          <button class="hero-subscribe-btn" id="heroSubscribeBtn"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide"> 
+     <div class="hero-video-frame"> <video autoplay muted loop playsinline id="heroVideo">
+    <source src="images/sp_Template 20260417_1080p_30f_20260417_194343 (1).mp4" type="video/mp4"></div></video>
+      <div class="hero-content">
+        <h1>LIVE TV <br><span>CRBC TV</span></h1>
+        <p>News, music, culture — all in one place.</p>
+        <div class="hero-buttons">
+          <button class="hero-watch-btn" id="heroWatchBtn2"><i class="fas fa-play"></i> Watch Now</button>
+          <button class="hero-subscribe-btn" id="heroSubscribeBtn2"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" style="background-image: url('https://picsum.photos/id/42/1920/1080');">
+      <div class="hero-content">
+        <h1>CRBC RADIO<span>CLUB 69 RADIO</span></h1>
+        <p>Stories from the motherland to the world,radio talk shows</p>
+        <div class="hero-buttons">
+          <button class="hero-watch-btn" id="heroWatchBtn3"><i class="fas fa-play"></i> Watch Now</button>
+          <button class="hero-subscribe-btn" id="heroSubscribeBtn3"><i class="fas fa-bell"></i> Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide last-slide" style="background-image: url('https://picsum.photos/id/104/1920/1080');">
+      <div class="hero-photo-only">
+        <img src="images\image (1).jpg" alt="featured showcase">
+      </div>
+    </div>
+    <div class="hero-slide last-slide" style="background-image: url('https://picsum.photos/id/104/1920/1080');">
+      <div class="hero-photo-only">
+        <img src="images\resized_image_350x350.jpg" alt="featured showcase">
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow hero-arrow-left" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+  <button class="hero-arrow hero-arrow-right" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ===== DETAILED PROGRAMME CARDS SECTION ===== -->
+<div class="section" id="programs">
+  
+  
+  <h3 class="category-title"><i class="fas fa-satellite-dish"></i> Live TV</h3>
+  <div class="slider-wrapper">
+    <div class="cards-slider" id="liveTVSlider"></div>
+    <button class="slider-btn slider-btn-left" onclick="scrollCard('liveTVSlider', -320)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn slider-btn-right" onclick="scrollCard('liveTVSlider', 320)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <h3 class="category-title"><i class="fas fa-radio"></i>Podcast </h3>
+  <div class="slider-wrapper">
+    <div class="cards-slider" id="radioSlider"></div>
+    <button class="slider-btn slider-btn-left" onclick="scrollCard('radioSlider', -320)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn slider-btn-right" onclick="scrollCard('radioSlider', 320)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <h3 class="category-title"><i class="fas fa-podcast"></i>The Real </h3>
+  <div class="slider-wrapper">
+    <div class="cards-slider" id="podcastSlider"></div>
+    <button class="slider-btn slider-btn-left" onclick="scrollCard('podcastSlider', -320)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn slider-btn-right" onclick="scrollCard('podcastSlider', 320)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+
+</div>
+
+<!-- ===== EVENTS SECTION ===== -->
+<div class="section" id="events">
+  <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Events & Flyers</h2>
+  <div class="slider-wrapper">
+    <div class="events-slider" id="eventsSlider"></div>
+    <button class="slider-btn slider-btn-left" onclick="scrollCard('eventsSlider', -320)"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn slider-btn-right" onclick="scrollCard('eventsSlider', 320)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col"><h4>About Us</h4><p>African Diaspora Channels.</p></div>
+    <div class="footer-col"><h4>Shop here</h4><a href="#">Advertise Here</a><a href="#">Event tickets</a><a href="#">Subscription</a></div>
+    <div class="footer-col"><h4>Categories</h4><a href="#">Live TV</a><a href="#">CRBC Radio</a><a href="#">Podcasts</a><a href="#">CRBC TV</a></div>
+    <div class="footer-col"><h4>Connect</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div><p>📧 hello@crbcglobal.com</p></div>
+    <div class="footer-col"><h4>Talk to us</h4><p>livechat</p><p>africandiasporachannels@gmail.com </p></div>
+  </div>
+  <div class="back-top"><button id="backToTop"><i class="fas fa-arrow-up"></i> Back to top</button></div>
+  <div style="text-align:center; margin-top: 25px;">© 2026 African Diaspora Channels</div>
+</footer>
+
+<script>
+  function scrollCard(id, amount) {
+    const element = document.getElementById(id);
+    if (element) element.scrollBy({ left: amount, behavior: 'smooth' });
+  }
+
+  // ===== HERO SLIDER =====
+  const track = document.getElementById('heroTrack');
+  const slides = document.querySelectorAll('.hero-slide');
+  const dotsDiv = document.getElementById('heroDots');
+  let currentIndex = 0;
+  let autoInterval;
+
+  function resetAndPlayAnimations() {
+    const currentSlide = slides[currentIndex];
+    const content = currentSlide.querySelector('.hero-content');
+    if (content) {
+      const h1 = content.querySelector('h1');
+      const p = content.querySelector('p');
+      const buttons = content.querySelector('.hero-buttons');
+      
+      if (h1) {
+        h1.style.animation = 'none';
+        h1.offsetHeight;
+        h1.style.animation = 'slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards';
+        h1.style.animationDelay = '0.1s';
+      }
+      if (p) {
+        p.style.animation = 'none';
+        p.offsetHeight;
+        p.style.animation = 'slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards';
+        p.style.animationDelay = '0.35s';
+      }
+      if (buttons) {
+        buttons.style.animation = 'none';
+        buttons.offsetHeight;
+        buttons.style.animation = 'slideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards';
+        buttons.style.animationDelay = '0.5s';
+      }
+    }
+    
+    const photoOnly = currentSlide.querySelector('.hero-photo-only');
+    if (photoOnly) {
+      photoOnly.style.animation = 'none';
+      photoOnly.offsetHeight;
+      photoOnly.style.animation = 'slideUpPhoto 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards';
+      photoOnly.style.animationDelay = '0.15s';
+    }
+  }
+
+  function createDots() {
+    dotsDiv.innerHTML = '';
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('hero-dot');
+      if (i === currentIndex) dot.classList.add('active');
+      dot.onclick = () => { stopAuto(); goToSlide(i); startAuto(); };
+      dotsDiv.appendChild(dot);
+    });
+  }
+
+  function updateDots() {
+    document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+      i === currentIndex ? dot.classList.add('active') : dot.classList.remove('active');
+    });
+  }
+
+  function goToSlide(index) {
+    currentIndex = index;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateDots();
+    setTimeout(resetAndPlayAnimations, 50);
+  }
+
+  function nextSlide() { goToSlide((currentIndex + 1) % slides.length); }
+  function prevSlide() { goToSlide((currentIndex - 1 + slides.length) % slides.length); }
+  function startAuto() { autoInterval = setInterval(nextSlide, 5000); }
+  function stopAuto() { if (autoInterval) clearInterval(autoInterval); }
+
+  document.getElementById('heroNext')?.addEventListener('click', () => { stopAuto(); nextSlide(); startAuto(); });
+  document.getElementById('heroPrev')?.addEventListener('click', () => { stopAuto(); prevSlide(); startAuto(); });
+  
+  createDots();
+  goToSlide(0);
+  startAuto();
+  setTimeout(resetAndPlayAnimations, 100);
+
+  // Hero button click handlers
+  function handleWatchNow() {
+    alert('🎬 Starting live stream... Enjoy CRBC Global content!');
+  }
+  
+  function handleSubscribe() {
+    alert('📺 Thank you for subscribing to CRBC Global! You will receive updates on new content.');
+  }
+  
+  document.querySelectorAll('.hero-watch-btn').forEach(btn => {
+    btn.addEventListener('click', handleWatchNow);
+  });
+  document.querySelectorAll('.hero-subscribe-btn').forEach(btn => {
+    btn.addEventListener('click', handleSubscribe);
+  });
+
+  // ===== DETAILED PROGRAM CARDS DATA =====
+  const liveTVData = [
+    { title: "Leased Access", channel: "Leased Access channel", uploadDate: "May 15, 2025", likes: "12.5K", img:"images/20260426_162955 (1).jpg" },
+    { title: "Club 69 radio", channel: "Club 69 radio channel", uploadDate: "May 14, 2025", likes: "8.2K", img:"images/20260426_163030 (1).jpg"  },
+    { title: "CRBC TV", channel: "CRBC TV Channel", uploadDate: "May 13, 2025", likes: "15.1K", img:"images/images (1) (1).jpeg"  },
+     { title: "CRBC Radio", channel: "CRBC Radio Channel", uploadDate: "May 13, 2025", likes: "15.1K", img:"images/images (1) (1).jpeg"  }
+  ];
+  const radioData = [
+    { title: "Destination Cross River", channel: "African Diaspora Channels", uploadDate: "May 15, 2025", likes: "5.3K", img:"images/20260426_152716 (1).jpg" }
+   
+  ];
+  const podcastData = [
+    { title: "The Real", channel: "African Diaspora Channels", uploadDate: "May 12, 2025", likes: "22.1K", img:"images/retouch_2026042616352939.jpg"  }
+
+   
+  ];
+  
+  
+
+  function loadCards(containerId, data) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    data.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'program-card';
+      card.innerHTML = `
+        <div style="position: relative;">
+          <img class="card-img" src="${item.img}" alt="${item.title}">
+          <div class="img-copyright">📷 Image for illustration</div>
+        </div>
+        <div class="card-info">
+          <div class="card-title">
+            ${item.title}
+            <span class="channel-badge"><i class="fas fa-check-circle"></i> Verified</span>
+          </div>
+          <div class="detail-row">
+            <i class="fas fa-circle-user"></i> <strong>${item.channel}</strong>
+          </div>
+          <button class="watch-btn"><i class="fas fa-play"></i> Watch Now</button>
+          <div class="card-details">
+            <div class="detail-row"><i class="far fa-calendar-alt"></i> Uploaded: ${item.uploadDate}</div>
+            <div class="detail-row like-count"><i class="fas fa-thumbs-up"></i> ${item.likes} likes</div>
+            <button class="subscribe-channel"><i class="fab fa-youtube"></i> Subscribe to ${item.channel}</button>
+            <a href="#" class="learn-more">Learn more <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  loadCards('liveTVSlider', liveTVData);
+  loadCards('radioSlider', radioData);
+  loadCards('podcastSlider', podcastData);
+  
+
+  // ===== EVENTS DATA =====
+  const eventsData = [
+    { title: "World Owerri Peoples Conference", location: "Dallas, Texas", date: "July 23- 26, 2026", img:"images/IMG-20260505-WA0024.jpg"  },
+    { title: "Gala Night Cultural Showcase", location: "Ontario, USA", date: "July 6, 2026", img:"images/IMG-20260505-WA0023.jpg"  },
+    { title: "Calabar Day 2026", location: "London, UK", date: "Aug 15, 2026", img: "images/image (1).jpg"},
+    { title: "Efik National Convention 2026", location: "Dallas , Texas", date: "July 23, 2025", img:"images/resized_image_350x350.jpg"  }
+  ];
+  const eventsContainer = document.getElementById('eventsSlider');
+  if (eventsContainer) {
+    eventsContainer.innerHTML = '';
+    eventsData.forEach(ev => {
+      const card = document.createElement('div'); card.className = 'event-card';
+      card.innerHTML = `<img class="event-img" src="${ev.img}"><div class="event-body"><h3>${ev.title}</h3><div class="event-location"><i class="fas fa-map-pin"></i> ${ev.location}</div><div class="event-date"><i class="far fa-calendar-alt"></i> ${ev.date}</div></div>`;
+      eventsContainer.appendChild(card);
+    });
+  }
+
+  // Mobile menu
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileOverlay = document.getElementById('mobileOverlay');
+  const closeMenuBtn = document.getElementById('closeMenuBtn');
+  function openMobileMenu() { mobileMenu.classList.add('active'); mobileOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeMobileMenu() { mobileMenu.classList.remove('active'); mobileOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+  mobileToggle?.addEventListener('click', openMobileMenu);
+  mobileOverlay?.addEventListener('click', closeMobileMenu);
+  closeMenuBtn?.addEventListener('click', closeMobileMenu);
+
+  document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('subscribeNavBtn')?.addEventListener('click', () => alert('📺 Thank you for subscribing to CRBC Global!'));
+  document.getElementById('mainLogo')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
